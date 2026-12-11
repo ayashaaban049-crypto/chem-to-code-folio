@@ -31,13 +31,16 @@ type Cert = {
   date: string;
   verify: string;
   featured?: boolean;
+  description?: string;
+  featuredTags?: string[];
+  certificatePdf?: string;
   certImage?: string;
   skills: Skill[];
 };
 
 const GOOGLE_PROGRAM = "https://coursera.org/verify/professional-cert/ADVHN61IQABR";
 
-const certs: Cert[] = [
+export const certificates: Cert[] = [
   {
     title: "Microsoft Certified: Power BI Data Analyst Associate",
     issuer: "Microsoft · PL-300",
@@ -45,11 +48,26 @@ const certs: Cert[] = [
     verify:
       "https://learn.microsoft.com/api/credentials/share/en-us/Khaleilaya51301903-0899/39794F9EDCB7E21A?sharingId=EBBB0B50DA87953F",
     featured: true,
+    description:
+      "Microsoft's official credential for Power BI data analysts — covering data preparation and modeling with Power Query and DAX, building interactive reports and dashboards, and deploying and securing analytics assets for business decision-making.",
     skills: [
       { name: "Power BI Reports", value: 95 },
       { name: "DAX & Data Modeling", value: 90 },
       { name: "Power Query (ETL)", value: 92 },
     ],
+  },
+  {
+    title: "Microsoft Certified: Azure Data Fundamentals",
+    issuer: "Microsoft · DP-900",
+    date: "Nov 2026",
+    verify:
+      "https://learn.microsoft.com/en-us/users/khaleilaya51301903-0899/credentials/certification/azure-data-fundamentals?tab=credentials-tab",
+    featured: true,
+    description:
+      "Microsoft's official credential validating foundational knowledge of core data concepts, relational and non-relational data, and analytics workloads on Microsoft Azure.",
+    featuredTags: ["Azure Data Services", "Core Data Concepts", "Data Analytics Workloads"],
+    certificatePdf: "/microsoft-azure-data-fundamentals.pdf",
+    skills: [],
   },
   {
     title: "Google Data Analytics Professional Certificate",
@@ -389,7 +407,7 @@ const CertCard = ({ c, i, verifyLabel, featuredLabel }: { c: Cert; i: number; ve
   </motion.article>
 );
 
-const FeaturedCert = ({ c, verifyLabel, featuredLabel }: { c: Cert; verifyLabel: string; featuredLabel: string }) => (
+const FeaturedCert = ({ c, verifyLabel, featuredLabel, viewCertificateLabel }: { c: Cert; verifyLabel: string; featuredLabel: string; viewCertificateLabel: string }) => (
   <motion.article
     initial={{ y: 28, opacity: 0 }}
     whileInView={{ y: 0, opacity: 1 }}
@@ -416,26 +434,36 @@ const FeaturedCert = ({ c, verifyLabel, featuredLabel }: { c: Cert; verifyLabel:
 
         <h3 className="mt-3 font-display text-xl font-bold leading-tight text-primary sm:text-2xl">{c.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{c.issuer}</p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/85">
-          Microsoft's official credential for Power BI data analysts — covering data preparation and modeling with
-          Power Query and DAX, building interactive reports and dashboards, and deploying and securing analytics
-          assets for business decision-making.
-        </p>
+        {c.description && (
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/85">{c.description}</p>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-2">
-          {c.skills.map((s) => (
-            <span key={s.name} className="chip text-[11px]">{s.name}</span>
+          {(c.featuredTags ?? c.skills.map((s) => s.name)).map((tag) => (
+            <span key={tag} className="chip text-[11px]">{tag}</span>
           ))}
         </div>
 
-        <a
-          href={c.verify}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ember transition-colors hover:text-ember/80"
-        >
-          {verifyLabel} <ExternalLink size={14} />
-        </a>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          <a
+            href={c.verify}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ember transition-colors hover:text-ember/80"
+          >
+            {verifyLabel} <ExternalLink size={14} />
+          </a>
+          {c.certificatePdf && (
+            <a
+              href={c.certificatePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ember transition-colors hover:text-ember/80"
+            >
+              {viewCertificateLabel} <ExternalLink size={14} />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   </motion.article>
@@ -443,8 +471,8 @@ const FeaturedCert = ({ c, verifyLabel, featuredLabel }: { c: Cert; verifyLabel:
 
 export const Certifications = () => {
   const { t } = useLang();
-  const featured = certs.find((c) => c.featured);
-  const rest = certs.filter((c) => !c.featured);
+  const featured = certificates.filter((c) => c.featured);
+  const rest = certificates.filter((c) => !c.featured);
 
   return (
     <section id="certifications" className="section-pad">
@@ -455,13 +483,15 @@ export const Certifications = () => {
           description={t.certifications.description}
         />
 
-        {featured && (
+        {featured.map((c) => (
           <FeaturedCert
-            c={featured}
+            key={c.title}
+            c={c}
             verifyLabel={`${t.certifications.verify} →`}
             featuredLabel={t.certifications.featured}
+            viewCertificateLabel={t.certifications.viewCertificate}
           />
-        )}
+        ))}
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((c, i) => (

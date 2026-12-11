@@ -80,7 +80,7 @@ export const translations = {
     certifications: {
       eyebrow: "Certifications", title: "Verified credentials.",
       description: "Professional certificates and courses completed across data analytics, visualization, and programming.",
-      featured: "⭐ Most Relevant", verify: "Verify",
+      featured: "⭐ Most Relevant", verify: "Verify", viewCertificate: "View Certificate",
     },
     freelancing: {
       eyebrow: "Freelancing Platforms", title: "Work with me online.",
@@ -189,7 +189,7 @@ export const translations = {
     certifications: {
       eyebrow: "الشهادات", title: "اعتمادات موثّقة.",
       description: "شهادات ودورات احترافية مكتملة في تحليل البيانات والتصور البصري والبرمجة.",
-      featured: "⭐ الأكثر صلة", verify: "تحقق",
+      featured: "⭐ الأكثر صلة", verify: "تحقق", viewCertificate: "عرض الشهادة",
     },
     freelancing: {
       eyebrow: "منصات العمل الحر", title: "اعمل معي عبر الإنترنت.",

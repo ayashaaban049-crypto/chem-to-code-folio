@@ -1,0 +1,1 @@
+Featured certifications are stored in the shared certificates array and rendered by `FeaturedCert` in order, keeping the cards consistent and preserving their display sequence.
