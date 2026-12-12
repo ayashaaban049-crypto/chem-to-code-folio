@@ -18,6 +18,7 @@ import gtxMap from "@/assets/gtx-map.png";
 import chemSafetyRag from "@/assets/project-chem-safety-ai.jpg";
 import egyTeraLogin from "@/assets/egytera-login.png";
 import egyTeraDashboard from "@/assets/egytera-dashboard.png";
+import studyMateRag from "@/assets/studymate-rag.png.asset.json";
 
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -46,6 +47,16 @@ const projects: Project[] = [
     link: "https://github.com/tokashablangy-ui/EgyTera-Volt-AI",
     demo: "https://egytera-volt-ai-frontend.onrender.com/forecast",
     github: "https://github.com/tokashablangy-ui/EgyTera-Volt-AI",
+  },
+  {
+    img: studyMateRag.url,
+    title: "StudyMate RAG — Multilingual AI Study Assistant",
+    desc: "Multilingual Retrieval-Augmented Generation (RAG) study assistant. Students upload textbooks and lecture notes (PDF) and ask questions in Arabic or English, with answers grounded strictly in the source material and cited by document and page number. Uses multilingual E5 embeddings for cross-language retrieval without translation, ChromaDB for vector search, a relevance guard that rejects weak matches, and Groq LLM for generation. Includes 7 study modes (Ask, Explain, Summarize, Quiz, MCQ, Flashcards, Revision) and per-session upload privacy. Deployed as an interactive Streamlit app.",
+    tools: ["Python", "RAG", "LLM", "ChromaDB", "Multilingual Embeddings", "Groq", "Streamlit", "NLP"],
+    tag: "AI & RAG",
+    link: "https://github.com/ayashaaban049-crypto/StudyMate-RAG",
+    demo: "https://studymate-rag-txkk8vtgstjkb4co2lxftc.streamlit.app/",
+    github: "https://github.com/ayashaaban049-crypto/StudyMate-RAG",
   },
   {
     img: digiliansDashboard,
